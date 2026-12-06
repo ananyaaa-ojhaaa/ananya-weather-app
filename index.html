@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weather Dashboard | Ananya Ojha</title>
+  <meta name="description" content="Live weather for any city using the Open-Meteo API. Built by Ananya Ojha.">
+  <meta name="author" content="Ananya Ojha">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header>
+      <h1>Weather Dashboard</h1>
+      <!-- Unit switch: Celsius or Fahrenheit -->
+      <div class="units" role="group" aria-label="Temperature unit">
+        <button type="button" data-unit="celsius" aria-pressed="true">°C</button>
+        <button type="button" data-unit="fahrenheit" aria-pressed="false">°F</button>
+      </div>
+    </header>
+
+    <form id="search-form">
+      <label for="city" class="sr-only">City name</label>
+      <input id="city" type="text" placeholder="Search a city, for example Delhi" autocomplete="off" required>
+      <button type="submit" id="search-btn">Search</button>
+    </form>
+
+    <!-- Recent searches are saved in localStorage and shown here -->
+    <div id="recent" aria-label="Recent searches"></div>
+
+    <!-- Messages for loading and errors. role="status" lets screen readers announce them. -->
+    <p id="message" role="status" aria-live="polite"></p>
+
+    <section id="current" class="card" aria-labelledby="place" hidden>
+      <h2 id="place"></h2>
+      <p class="temp"><span id="icon" aria-hidden="true"></span> <span id="temp"></span></p>
+      <p id="summary"></p>
+      <dl class="stats">
+        <div><dt>Feels like</dt><dd id="feels"></dd></div>
+        <div><dt>Humidity</dt><dd id="humidity"></dd></div>
+        <div><dt>Wind speed</dt><dd id="wind"></dd></div>
+      </dl>
+    </section>
+
+    <section id="forecast-box" aria-labelledby="forecast-title" hidden>
+      <h2 id="forecast-title">5-day forecast</h2>
+      <ul id="forecast"></ul>
+    </section>
+  </main>
+</body>
+</html>

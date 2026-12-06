@@ -1,0 +1,34 @@
+:root { --bg:#fbf7ff; --card:#ffffff; --ink:#2d1b3d; --muted:#5e4d70; --accent:#b83280; --line:#e4d8ef; --error:#c62828; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 1rem/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+.app { max-width: 720px; margin: 2rem auto; padding: 0 1rem; }
+header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+h1 { margin: 0; color: var(--accent); }
+button { font: inherit; cursor: pointer; border-radius: 10px; border: 1px solid var(--accent); background: var(--accent); color: #fff; padding: .6rem 1.1rem; }
+button:disabled { opacity: .6; cursor: wait; }
+.units { display: flex; gap: .4rem; }
+.units button { background: var(--card); color: var(--accent); padding: .35rem .8rem; }
+.units button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+
+#search-form { display: flex; gap: .5rem; }
+#city { flex: 1; min-width: 0; font: inherit; padding: .7rem; border: 1px solid var(--line); border-radius: 10px; }
+#recent { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .7rem; }
+#recent button { background: var(--card); color: var(--accent); padding: .2rem .75rem; font-size: .9rem; border-radius: 999px; }
+#message { min-height: 1.6rem; margin: .8rem 0; color: var(--muted); }
+#message.error { color: var(--error); font-weight: 700; }
+
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 1.5rem; margin-bottom: 1.5rem; }
+.card h2 { margin: 0; }
+.temp { font-size: 3rem; font-weight: 800; margin: .3rem 0; }
+#summary { margin: 0 0 1rem; color: var(--muted); }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 1rem; margin: 0; }
+.stats dt { color: var(--muted); font-size: .9rem; }
+.stats dd { margin: 0; font-size: 1.2rem; font-weight: 700; }
+
+#forecast { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: .8rem; }
+#forecast li { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: .8rem; text-align: center; }
+#forecast .day { font-weight: 700; }
+#forecast .ic { font-size: 1.8rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 480px) { .temp { font-size: 2.4rem; } #search-form { flex-direction: column; } }
